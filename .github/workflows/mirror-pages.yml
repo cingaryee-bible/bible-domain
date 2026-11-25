@@ -122,6 +122,10 @@ jobs:
         with:
           path: site
 
+      - name: Allow uploaded artifact metadata to become visible
+        if: steps.mirror.outputs.changed == 'true'
+        run: sleep 20
+
       - name: Publish custom domain
         if: steps.mirror.outputs.changed == 'true'
         id: deployment
